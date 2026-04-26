@@ -1,28 +1,19 @@
-import React from "react";
+import React from 'react';
+import Semaforo from './Semaforo';
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
-
-//create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
-
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
-	);
+  return (
+    <div className="home-container">
+      <h1>¡Mi Semáforo Interactivo!</h1>
+      <Semaforo />
+      <p className="instruction">Haz clic en las luces para encenderlas
+         o usa el botón para alternar.</p>
+      <div className="footer">
+        <span className="status-indicator"><span className="dot"></span> SISTEMA ACTIVO</span>
+        <p className="credits">Desarrollado en <strong>4Geeks Academy</strong></p>
+      </div>
+    </div>
+  );
 };
 
 export default Home;

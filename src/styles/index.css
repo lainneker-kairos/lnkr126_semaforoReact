@@ -1,11 +1,199 @@
-/* 
 
-    You can write your own styles here...
-    
-    
-    ...Or you can use the import command to include 
-    other sylesheets into your bunde as well, e.j:
-    
-    import 'relative/path/to/stylesheet.scss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Mono&display=swap');
 
-*/
+:root {
+  --bg-color: #1a1a1a;
+  --text-color: #e0e0e0;
+  --red-off: #4a1010;
+  --red-on: #ff2a2a;
+  --yellow-off: #4a4a10;
+  --yellow-on: #ffe600;
+  --green-off: #104a10;
+  --green-on: #2aff2a;
+  --tl-body-bg: #0a0a0a;
+  --tl-body-border: #333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; 
+  overflow-y: auto;
+}
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #e0e0e0, #888);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+}
+
+.semaforo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.traffic-light-pole {
+  width: 16px;
+  height: 40px;
+  background: linear-gradient(90deg, #222, #444, #222);
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.traffic-light-body {
+  background-color: var(--tl-body-bg);
+  padding: 18px;
+  border-radius: 30px;
+  border: 4px solid var(--tl-body-border);
+  box-shadow: 
+    0 10px 30px rgba(0,0,0,0.5),
+    inset 0 0 20px rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.light {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+  border: 2px solid rgba(0,0,0,0.5);
+}
+
+.light.red {
+  background-color: var(--red-off);
+}
+.light.red.glow {
+  background-color: var(--red-on);
+  box-shadow: 0 0 40px var(--red-on), 0 0 80px rgba(255, 42, 42, 0.4), inset 0 0 10px rgba(255,255,255,0.5);
+  border-color: #ff8888;
+}
+
+.light.yellow {
+  background-color: var(--yellow-off);
+}
+.light.yellow.glow {
+  background-color: var(--yellow-on);
+  box-shadow: 0 0 40px var(--yellow-on), 0 0 80px rgba(255, 230, 0, 0.4), inset 0 0 10px rgba(255,255,255,0.5);
+  border-color: #ffff88;
+}
+
+.light.green {
+  background-color: var(--green-off);
+}
+.light.green.glow {
+  background-color: var(--green-on);
+  box-shadow: 0 0 40px var(--green-on), 0 0 80px rgba(42, 255, 42, 0.4), inset 0 0 10px rgba(255,255,255,0.5);
+  border-color: #88ff88;
+}
+
+.toggle-btn {
+  margin-top: 40px;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.8s ease;
+  box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+}
+
+.toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 117, 252, 0.5);
+}
+
+.toggle-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(37, 117, 252, 0.3);
+}
+
+.instruction {
+  color: #888;
+  font-style: italic;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  border-top: 1px solid #333;
+  padding-top: 1rem;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  color: #2aff2a;
+  background-color: rgba(42, 255, 42, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(42, 255, 42, 0.2);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #2aff2a;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #2aff2a;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.credits {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.credits strong {
+  color: #888;
+  font-weight: 600;
+}
